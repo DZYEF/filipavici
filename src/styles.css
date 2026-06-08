@@ -1,0 +1,177 @@
+@import "tw-animate-css";
+
+@import "tailwindcss";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-peach: var(--brand-peach);
+  --color-brand-rose: var(--brand-rose);
+  --color-brand-blue: var(--brand-blue);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 1.25rem;
+  /* Brand Palette */
+  --brand-yellow: #ffde00;
+  --brand-mint: #ACF4D1;
+  --brand-peach: #F7C7A3;
+  --brand-rose: #9B3D4D;
+  --brand-blue: #8CB2FF;
+
+  /* Layout Colors */
+  --background: #F7C7A3;
+  --foreground: #2D2F44;
+
+  /* UI Components */
+  --card: #FFFFFF14;
+  --card-foreground: #F8F8FB;
+  --popover: #2D2F44;
+  --popover-foreground: #F8F8FB;
+
+  --primary: var(--brand-yellow);
+  --primary-foreground: oklch(0.20 0.04 280);
+  --secondary: var(--brand-mint);
+  --secondary-foreground: oklch(0.20 0.04 280);
+  --muted: oklch(0.95 0.02 280);
+  --muted-foreground: oklch(0.45 0.05 280);
+  --accent: var(--brand-mint);
+  --accent-foreground: oklch(0.20 0.04 280);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(1 0 0 / 0.15);
+  --input: oklch(1 0 0 / 0.18);
+  --ring: var(--brand-yellow);
+
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  --gradient-page: linear-gradient(180deg,
+    #FFD285 0%,
+    #7C2632 20%,
+    #7F4A6D 70%,
+    #86A4FF 100%);
+  --gradient-cta: linear-gradient(180deg, #7C2632, #86A4FF);
+
+  --shadow-glow: 0 20px 60px -20px oklch(0.20 0.04 280 / 0.4);
+}
+
+.dark {
+  --background: oklch(0.20 0.04 280);
+  --foreground: oklch(0.98 0.01 280);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background: var(--gradient-page); color: var(--color-foreground); min-height: 100vh; }
+  body {
+    font-family: var(--font-sans), serif; }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display), serif; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .text-mint { color: var(--brand-mint); }
+  .text-yellow { color: var(--brand-yellow); }
+  .text-brand { color: #7C2632; }
+  .bg-page-gradient { background: var(--gradient-page); }
+  .glass {
+    background: oklch(1 0 0 / 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.15);
+  }
+  .hero-title {
+    font-family: var(--font-display), serif;
+    color: var(--brand-yellow);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    text-shadow: 0 8px 40px oklch(0.20 0.04 280 / 0.3);
+  }
+  .scroll-x {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scroll-padding: 0 1rem;
+  }
+  .scroll-x > * {
+    scroll-snap-align: center;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 500ms ease;
+  }
+  .scroll-x > *:hover { transform: scale(1.02); }
+  .hover-lift { transition: transform 300ms ease, box-shadow 300ms ease; }
+  .hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+  .story-link-brand { position: relative; display: inline-block; }
+  .story-link-brand::after {
+    content: "";
+    position: absolute; left: 0; bottom: -2px;
+    width: 100%; height: 2px;
+    background: #7C2632;
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .story-link-brand::after,
+  .story-link-brand:hover::after { transform: scaleX(1); transform-origin: left; }
+  .icon-tile { transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease; }
+  .icon-tile:hover { transform: translateY(-6px) rotate(-3deg) scale(1.05); box-shadow: var(--shadow-glow); }
+}
+
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes title-pop {
+  0% { opacity: 0; transform: scale(0.92); letter-spacing: 0.05em; }
+  100% { opacity: 1; transform: scale(1); letter-spacing: -0.04em; }
+}
+
+.animate-fade-up { animation: fade-up 0.7s ease-out both; }
+.animate-fade-in { animation: fade-in 0.6s ease-out both; }
+.animate-title-pop { animation: title-pop 1s ease-out both; }
+
+/* The 'Nuclear Option' - Hides all horizontal scrollbars everywhere */
+[class*="scroll-x"],
+.overflow-x-auto {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+[class*="scroll-x"]::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
